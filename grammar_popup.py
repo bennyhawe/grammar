@@ -75,9 +75,10 @@ def release_modifiers():
 
 def fix_grammar(text, api_key):
     prompt = (
-        "Fix the English grammar and phrasing of this chat message "
-        "so it sounds natural and clear. "
-        "Return ONLY the corrected message without quotes or explanations.\n\n"
+        prompt = (
+        "If the following chat message is in Indonesian, translate it into natural, casual English. "
+        "If it is already in English, fix the grammar and phrasing so it sounds natural and clear. "
+        "Return ONLY the final English message without quotes or explanations.\n\n"
         + text
     )
     payload = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
