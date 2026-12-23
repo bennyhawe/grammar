@@ -264,3 +264,17 @@ def show_popup(original, corrected, selected_all, old_clip):
 def handle_hotkey_worker():
     global is_busy
     logging.info("Hotkey
+try:
+        keyboard.add_hotkey(HOTKEY, on_hotkey, suppress=False)
+        logging.info("Hotkey %s berhasil didaftarkan", HOTKEY)
+    except Exception as e:
+        logging.exception("Gagal mendaftarkan hotkey")
+        messagebox.showerror("Grammar Fix Error", f"Gagal mendaftarkan hotkey:\n{e}", parent=root)
+        return
+
+    root.after(50, process_queue)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
