@@ -75,7 +75,6 @@ def release_modifiers():
 
 def fix_grammar(text, api_key):
     prompt = (
-        prompt = (
         "If the following chat message is in Indonesian, translate it into natural, casual English. "
         "If it is already in English, fix the grammar and phrasing so it sounds natural and clear. "
         "Return ONLY the final English message without quotes or explanations.\n\n"
